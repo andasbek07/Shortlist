@@ -1,0 +1,29 @@
+{
+  "name": "shortlist-cse8603",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A private internship application tracker for students",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "build": "vite build client",
+    "start": "npm run build && node server/index.js",
+    "api": "node server/index.js",
+    "client": "vite client",
+    "db:show": "node scripts/show-db.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.8",
+    "bcrypt": "6.0.0",
+    "embedded-postgres": "17.9.0-beta.17",
+    "express": "^5.1.0",
+    "lucide-react": "0.544.0",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

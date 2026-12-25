@@ -5,7 +5,7 @@ import { startSession } from '../middleware/session.js';
 function credentials(body) {
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
   const password = body?.password;
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > 254 || email.includes('\0') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     fail(400, 'Enter a valid email.');
   }
   if (typeof password !== 'string' || !password || Buffer.byteLength(password) > 72) {
@@ -17,7 +17,7 @@ function credentials(body) {
 export async function register(req, res) {
   const { email, password } = credentials(req.body);
   const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
-  if (!name || name.length > 60) fail(400, 'Name must have 1 to 60 characters.');
+  if (!name || name.includes('\0') || name.length > 60) fail(400, 'Name must have 1 to 60 characters.');
   if (password.length < 8) fail(400, 'Use at least 8 characters for the password.');
   const hash = await bcrypt.hash(password, 10);
   const result = await req.app.locals.db.query(

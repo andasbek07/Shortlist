@@ -63,6 +63,7 @@ test('protected routes return 401 without a session', async () => {
 test('invalid credentials return 401 and malformed registration returns 400', async () => {
   await request('POST', '/auth/login', 401, '', { ...demo, password: 'incorrect' });
   await request('POST', '/auth/register', 400, '', { ...demo, email: 'invalid' });
+  await request('POST', '/auth/register', 400, '', { ...demo, name: 'a\0b' });
   await request('POST', '/auth/register', 400, '', { ...demo, name: 'A', password: 'short' });
 });
 

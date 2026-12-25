@@ -1,0 +1,61 @@
+# VS Code REST Client. Run each request in order with the server running.
+# The login response supplies a session cookie. Keep the cookie jar enabled.
+@api = http://127.0.0.1:3000/api
+
+### 200 - server and database
+GET {{api}}/health
+
+### 401 - incorrect password
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"email":"demo@shortlist.test","password":"wrong-password"}
+
+### 200 - login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"email":"demo@shortlist.test","password":"Shortlist26!"}
+
+### 200 - current user
+GET {{api}}/auth/me
+
+### 200 - all my applications
+GET {{api}}/applications
+
+### 400 - validation
+POST {{api}}/applications
+Content-Type: application/json
+
+{"company":"", "role":"Analytics Intern", "location":"Almaty", "stage":"Saved"}
+
+### 201 - create (send this only once before the update)
+# @name added
+POST {{api}}/applications
+Content-Type: application/json
+
+{"company":"Steppe Labs", "role":"Analytics Intern", "location":"Almaty", "stage":"Saved"}
+
+### 409 - duplicate
+POST {{api}}/applications
+Content-Type: application/json
+
+{"company":"Steppe Labs", "role":"Analytics Intern", "location":"Almaty", "stage":"Saved"}
+
+### 200 - read new row
+GET {{api}}/applications/{{added.response.body.$.id}}
+
+### 200 - replace the record, preserving the id
+PUT {{api}}/applications/{{added.response.body.$.id}}
+Content-Type: application/json
+
+{"company":"Steppe Labs","role":"Analytics Intern","location":"Almaty","stage":"Interview","next_step":"Prepare SQL"}
+
+### 204 - remove
+DELETE {{api}}/applications/{{added.response.body.$.id}}
+
+### 404 - no longer exists
+GET {{api}}/applications/{{added.response.body.$.id}}
+
+### 204 - revoke the session
+POST {{api}}/auth/logout

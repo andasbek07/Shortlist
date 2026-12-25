@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "A private internship application tracker for students",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "build": "vite build client",
     "start": "npm run build && node server/index.js",
@@ -16,6 +18,7 @@
   "dependencies": {
     "@fontsource-variable/manrope": "5.2.8",
     "bcrypt": "6.0.0",
+    "cookie": "^1.1.1",
     "embedded-postgres": "17.9.0-beta.17",
     "express": "^5.1.0",
     "lucide-react": "0.544.0",
